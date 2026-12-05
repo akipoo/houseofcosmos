@@ -20,7 +20,7 @@ const { show = ['overview', 'green', 'amenities', 'location'] } = Astro.props;
         <tr><td>MahaRERA No.</td><td>{trividhRera}</td></tr>
       </table>
       <div class="btn-row"><button class="btn btn-gold" data-enquire>Get price & floor plans</button></div>
-      <p style="font-size:.8rem;color:var(--muted);margin-top:1rem">*Prices are indicative and subject to change. Taxes and charges extra.</p>
+      <p class="note">*Prices are indicative and subject to change. Taxes and charges extra.</p>
     </div>
   </div>
 </section>
@@ -54,9 +54,10 @@ const { show = ['overview', 'green', 'amenities', 'location'] } = Astro.props;
       <span class="eyebrow">Location Advantage</span>
       <h2>Perfectly Placed in the Heart of Thane</h2>
       <p>Located in Naupada, Trividh places you right in the center of Thane’s most established neighborhoods. It is only 7 minutes from Thane Railway Station and the Eastern Express Highway, with the proposed Nitin Company Metro Station just 1.5 km away. Viviana Mall, Jupiter Hospital, Talao Pali, and some of the city’s top schools are all within a 5–7 minute drive.</p>
-      <a class="btn btn-line" style="color:var(--ink)" href="https://www.google.com/maps/search/?api=1&query=Trividh+House+of+Cosmos+Naupada+Thane" target="_blank" rel="noopener">Get directions →</a>
+      <a class="btn btn-line" style="color:var(--ink)" href="https://maps.app.goo.gl/Y5odR9hUG91tw1pNA" target="_blank" rel="noopener">Get directions →</a>
     </div>
     <table class="table">{trividhNearby.map(([n, d]) => <tr><td>{n}</td><td>{d}</td></tr>)}</table>
   </div>
+  <div class="container"><iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3768.134033721554!2d72.96495787520809!3d19.18934728203869!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b9a907a09eab%3A0x8cdb11bdae012565!2sTRIVIDH!5e0!3m2!1sen!2sin!4v1763458291529!5m2!1sen!2sin" title="Trividh on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
 </section>
 )}

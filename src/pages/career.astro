@@ -50,8 +50,8 @@ const why = [
               <span class="btn btn-line" style="color:var(--ink)">View details</span>
             </summary>
             <div class="grid g2" style="margin-top:1.2rem">
-              <div><h4 style="font-size:1.1rem">Responsibilities</h4><ul class="ticks">{j.resp.map((r) => <li>{r}</li>)}</ul></div>
-              <div><h4 style="font-size:1.1rem">Requirements</h4><ul class="ticks">{j.req.map((r) => <li>{r}</li>)}</ul></div>
+              <div><h4>Responsibilities</h4><ul class="ticks">{j.resp.map((r) => <li>{r}</li>)}</ul></div>
+              <div><h4>Requirements</h4><ul class="ticks">{j.req.map((r) => <li>{r}</li>)}</ul></div>
             </div>
             <a class="btn btn-gold" href="#apply" data-role={j.title}>Apply for this role</a>
           </details>
@@ -63,7 +63,7 @@ const why = [
   <section class="section" id="apply">
     <div class="container" style="max-width:760px">
       <div class="form-box">
-        <h2 style="font-size:2rem">Apply to House of Cosmos</h2>
+        <h2>Apply to House of Cosmos</h2>
         <form class="enquiry" name="career" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
           <input type="hidden" name="form-name" value="career" />
           <p class="hp"><label>Leave empty <input name="bot-field" /></label></p>

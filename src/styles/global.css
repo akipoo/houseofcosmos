@@ -376,3 +376,22 @@ html, body { overflow-x: clip; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -1.1rem; padding-right: 1.1rem; }
   .tabs button { flex: none; }
 }
+
+/* One text scale for the whole site (6 Dec). Every page uses these sizes; no one-off sizes in pages. */
+:root { --t-meta: .8rem; --t-small: .9rem; --t-body: 1.05rem; --t-lead: 1.2rem; --t-h3: 1.4rem; --t-h4: 1.15rem; }
+@media (max-width: 700px) { :root { --t-lead: 1.1rem; --t-h3: 1.25rem; --t-h4: 1.08rem; } }
+body { font-size: var(--t-body); }
+h3, .pcard h3 { font-size: var(--t-h3); }
+h4 { font-size: var(--t-h4); }
+.lead, .hero p, .page-hero p { font-size: var(--t-lead); }
+.prose, .pillar p, .flip-back p, .why-wrap .card p, .faq summary, .faq p, .table, .prose table { font-size: var(--t-body); }
+.pcard p, .stats span, .pills li, .table td { font-size: var(--t-small); }
+.eyebrow, .crumbs, .post-meta, .meta, .note, .tag, .flip-front .hint { font-size: var(--t-meta); }
+.meta { color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
+.note { color: var(--muted); margin-top: 1rem; }
+.dark .meta, .dark .note { color: #9fb1a8; }
+.prose h2 { font-size: clamp(1.6rem, 3vw, 2rem); }
+a.inline-link { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(245,134,34,.4); }
+a.inline-link:hover { border-bottom-color: var(--gold); }
+.map { display: block; width: 100%; height: 420px; border: 0; border-radius: var(--radius); margin-top: 2.5rem; background: var(--cream); }
+@media (max-width: 700px) { .map { height: 300px; margin-top: 1.8rem; } }

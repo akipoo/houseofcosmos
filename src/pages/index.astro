@@ -29,7 +29,7 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', mon
     <div class="container" style="max-width:900px;text-align:center">
       <img class="brand-mark" src={M.logo} alt="House of Cosmos" width="250" height="64" />
       <img src={M.signature} alt="A Suraj Parmar Legacy" width="520" height="130" style="margin:0 auto 1.6rem;max-width:360px;height:auto" loading="lazy" />
-      <p class="lead" style="margin-inline:auto;font-size:1.25rem;color:var(--text)">Few individuals leave behind a legacy that becomes a part of a city’s soul. Suraj Parmar did. His vision didn’t just shape Thane’s skyline, it gave it heart. Every structure he built, every idea he pursued, carried his belief that development must serve both people and nature. From pioneering initiatives like the Blue Revolution to standing up against red-tapism, he redefined what it meant to build with purpose.</p>
+      <p class="lead" style="margin-inline:auto;color:var(--text)">Few individuals leave behind a legacy that becomes a part of a city’s soul. Suraj Parmar did. His vision didn’t just shape Thane’s skyline, it gave it heart. Every structure he built, every idea he pursued, carried his belief that development must serve both people and nature. From pioneering initiatives like the <a class="inline-link" href="https://www.youtube.com/watch?v=H2IJV0L4nr4&t=135s" target="_blank" rel="noopener"><strong><em>Blue Revolution</em></strong></a> to standing up against red-tapism, he redefined what it meant to build with purpose.</p>
       <p class="lead" style="margin-inline:auto">House of Cosmos carries that spirit forward. Preserving his values, evolving his vision, and continuing to create spaces that inspire, include, and endure.</p>
     </div>
   </section>
@@ -84,9 +84,9 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', mon
     <div class="container">
       <div class="center"><span class="eyebrow">Crafting</span><h2>Why Choose House of Cosmos</h2></div>
       <div class="why-wrap">
-        <div class="col">{whyUs.slice(0, 3).map(([t, d], i) => <div class="card"><img src={`/media/icon-${icons[i]}.webp`} alt="" width="44" height="44" /><div><h3 style="font-size:1.25rem">{t}</h3><p style="margin:0;color:var(--muted)">{d}</p></div></div>)}</div>
+        <div class="col">{whyUs.slice(0, 3).map(([t, d], i) => <div class="card"><img src={`/media/icon-${icons[i]}.webp`} alt="" width="44" height="44" /><div><h3>{t}</h3><p style="margin:0;color:var(--muted)">{d}</p></div></div>)}</div>
         <div class="logo-col"><img src={M.logo} alt="House of Cosmos" width="240" height="62" /></div>
-        <div class="col">{whyUs.slice(3).map(([t, d], i) => <div class="card"><img src={`/media/icon-${icons[i + 3]}.webp`} alt="" width="44" height="44" /><div><h3 style="font-size:1.25rem">{t}</h3><p style="margin:0;color:var(--muted)">{d}</p></div></div>)}</div>
+        <div class="col">{whyUs.slice(3).map(([t, d], i) => <div class="card"><img src={`/media/icon-${icons[i + 3]}.webp`} alt="" width="44" height="44" /><div><h3>{t}</h3><p style="margin:0;color:var(--muted)">{d}</p></div></div>)}</div>
       </div>
     </div>
   </section>
@@ -95,7 +95,7 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', mon
     <div class="container">
       <div class="center"><span class="eyebrow">Crafting</span><h2>Awards & Recognition</h2><p class="lead">Awards that honour our pursuit of timeless quality.</p></div>
       <div class="grid g3 swipe" style="margin-top:2rem">
-        {awards.map((a, i) => <div class="card award"><img src={M.awards[i]} alt={a.title} loading="lazy" width="300" height="450" /><h3>{a.title}</h3><p style="margin:0;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem">{a.label}</p></div>)}
+        {awards.map((a, i) => <div class="card award"><img src={M.awards[i]} alt={a.title} loading="lazy" width="300" height="450" /><h3>{a.title}</h3><p class="meta" style="margin:0">{a.label}</p></div>)}
       </div>
     </div>
   </section>
@@ -137,7 +137,7 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', mon
         {blogs.slice(0, 3).map((b) => (
           <a class="pcard" href={`/${b.slug}/`}>
             <div class="photo wide"><img src={b.image} alt={b.title} loading="lazy" width="1600" height="900" /></div>
-            <div class="body"><p style="font-size:.8rem;margin-bottom:.3rem">{fmt(b.date)}</p><h3 style="font-size:1.25rem">{b.title}</h3></div>
+            <div class="body"><p class="meta" style="margin-bottom:.3rem">{fmt(b.date)}</p><h3>{b.title}</h3></div>
           </a>
         ))}
       </div>
