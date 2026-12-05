@@ -299,3 +299,80 @@ html.js .rv.in { opacity: 1; transform: none; }
   .rings::before, .rings-l::before, .why-wrap .logo-col img, .hero h1 .ln span { animation: none; }
   .flip-inner { transition: none; }
 }
+
+/* ===== Mobile polish (phones) ===== */
+html, body { overflow-x: clip; }
+.flip-front .hint .hint-m { display: none; }
+@media (max-width: 700px) {
+  /* no sideways slide-ins on phones: they caused horizontal scrolling */
+  html.js .rv.rv-l, html.js .rv.rv-r { transform: translateY(24px); }
+  html.js .rv.in { transform: none; }
+  .section { padding: 3.2rem 0; }
+  .container { width: min(100% - 2.2rem, var(--max)); }
+  h1 { font-size: clamp(2.1rem, 9vw, 2.6rem); }
+  h2 { font-size: clamp(1.7rem, 7.4vw, 2.1rem); }
+  .lead { font-size: 1.05rem; }
+  .eyebrow { font-size: .8rem; letter-spacing: .16em; }
+  .tag { font-size: .72rem; }
+
+  /* header: the bottom bar already offers Call/WhatsApp, so drop the thin top bar */
+  .topbar { display: none; }
+  header.site .container { height: 64px; }
+  nav.main { top: 64px; max-height: calc(100vh - 64px); overflow-y: auto; }
+  nav.main li a { padding: 1rem 0; font-size: 1.05rem; }
+  .menu-btn { width: 48px; height: 48px; font-size: 1.7rem; margin-right: -10px; }
+  .logo img { height: 40px; }
+
+  /* hero */
+  .hero { min-height: 78svh; }
+  .hero .container { padding: 6rem 0 3rem; }
+  .hero .btn-row .btn { flex: 1 1 100%; justify-content: center; }
+
+  /* swipe rows instead of tall stacks */
+  .grid.swipe { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; gap: .9rem; padding-bottom: .8rem; margin-right: -1.1rem; padding-right: 1.1rem; scrollbar-width: none; }
+  .grid.swipe::-webkit-scrollbar { display: none; }
+  .grid.swipe > * { scroll-snap-align: start; }
+  .flip, .flip-inner { min-height: 340px; }
+  .flip-front .hint { top: 1rem; bottom: auto; right: 1rem; background: rgba(5,34,24,.55); padding: .3rem .6rem; border-radius: 999px; }
+  .flip-front .hint .hint-d { display: none; }
+  .flip-front .hint .hint-m { display: inline; }
+  .award img { height: 120px; }
+  .carousel { grid-auto-columns: 82%; margin-right: -1.1rem; padding-right: 1.1rem; }
+  .car-nav button { display: none; }
+
+  /* Why Choose: tighter cards */
+  .why-wrap { gap: .9rem; margin-top: 1.6rem; }
+  .why-wrap .col { gap: .9rem; }
+  .why-wrap .card { padding: 1.1rem; }
+  .why-wrap .card p { font-size: .95rem; }
+
+  /* tables wrap instead of pushing the page wider */
+  .table td:last-child { white-space: normal; text-align: right; }
+  .table td { padding: .7rem .2rem; font-size: .93rem; vertical-align: top; }
+
+  /* comfortable tap targets */
+  .faq summary { min-height: 48px; align-items: center; padding: .4rem 0; }
+  .tabs button { min-height: 44px; }
+  .btn { min-height: 48px; }
+  form.enquiry input[type=checkbox] { width: 22px !important; height: 22px; vertical-align: middle; }
+  form.enquiry .row { grid-template-columns: 1fr; }
+  footer.site a { display: inline-block; padding: .25rem 0; }
+  .social a { width: 44px; height: 44px; }
+
+  /* enquiry popup as a bottom sheet */
+  dialog.modal { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 18px 18px 0 0; max-height: 92svh; }
+  dialog.modal .inner { padding: 1.6rem 1.2rem 2rem; }
+
+  /* page headers */
+  .page-hero { padding: 3.2rem 0 2.6rem; }
+  .split { gap: 1.8rem; }
+}
+@media (max-width: 700px) {
+  #plist { grid-template-columns: 1fr 1fr; gap: .7rem; }
+  #plist .pcard .body { padding: .7rem .75rem .85rem; }
+  #plist .pcard h3 { font-size: 1.05rem; }
+  #plist .pcard p { font-size: .78rem; }
+  #plist .tag { top: .5rem; left: .5rem; font-size: .62rem; padding: .22rem .5rem; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -1.1rem; padding-right: 1.1rem; }
+  .tabs button { flex: none; }
+}

@@ -11,6 +11,7 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', mon
 <Base title="House of Cosmos Thane – Best Builders & Real Estate Developers in Thane" description="Discover House of Cosmos, one of the best builders in Thane offering premium residential projects, sustainable homes, and new project launches in prime locations.">
   <section class="hero">
     <video autoplay muted loop playsinline preload="metadata" poster="/media/hero-poster.jpg">
+      <source src="/media/hero-mobile.mp4" type="video/mp4" media="(max-width: 700px)" />
       <source src="/media/hero.mp4" type="video/mp4" />
     </video>
     <div class="container">
@@ -49,11 +50,11 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', mon
   <section class="section deco rings">
     <div class="container">
       <div class="center"><span class="eyebrow">Crafting</span><h2>Harnessing the Cosmos into Our Buildings</h2><p class="lead">At House of Cosmos, we draw inspiration from the universe itself, a system where balance, renewal, and purpose coexist seamlessly. Just like the cosmos, our communities are designed to live in harmony, with nature, with technology, and with one another.</p></div>
-      <div class="grid g3" style="margin-top:2.5rem">
+      <div class="grid g3 swipe" style="margin-top:2.5rem">
         {pillars.map(([t, d], i) => (
           <div class="flip" tabindex="0">
             <div class="flip-inner">
-              <div class="flip-face flip-front"><img src={M.pillars[i]} alt={t} loading="lazy" width="900" height="600" /><h3>{t}</h3><span class="hint">Discover ↻</span></div>
+              <div class="flip-face flip-front"><img src={M.pillars[i]} alt={t} loading="lazy" width="900" height="600" /><h3>{t}</h3><span class="hint"><span class="hint-d">Discover</span><span class="hint-m">Tap to read</span> ↻</span></div>
               <div class="flip-face flip-back"><h3>{t}</h3><p>{d}</p></div>
             </div>
           </div>
@@ -93,7 +94,7 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', mon
   <section class="section deco rings-l">
     <div class="container">
       <div class="center"><span class="eyebrow">Crafting</span><h2>Awards & Recognition</h2><p class="lead">Awards that honour our pursuit of timeless quality.</p></div>
-      <div class="grid g3" style="margin-top:2rem">
+      <div class="grid g3 swipe" style="margin-top:2rem">
         {awards.map((a, i) => <div class="card award"><img src={M.awards[i]} alt={a.title} loading="lazy" width="300" height="450" /><h3>{a.title}</h3><p style="margin:0;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem">{a.label}</p></div>)}
       </div>
     </div>
