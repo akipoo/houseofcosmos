@@ -70,7 +70,7 @@ export const awards = [
 export const stats = [
   { n: '49.4', count: '49.4', label: 'Lakh Sq.ft – Delivered' },
   { n: '2', count: '2', label: 'Lakh Sq.ft – Ongoing' },
-  { n: '60,000+', count: '60000', suffix: '+', label: 'Families served' },
+  { n: '20,000+', count: '20000', suffix: '+', label: 'Families served' },
   { n: '24+', count: '24', suffix: '+', label: 'Years of Legacy' },
 ];
 
@@ -84,7 +84,7 @@ export const pillars = [
 ];
 
 export const whyUs = [
-  ['Legacy You Can Trust', 'Over two decades of integrity and 60,000+ homes delivered, our legacy stands for trust, transparency, and timeless quality, making us one of the best builders in Thane.'],
+  ['Legacy You Can Trust', 'Over two decades of integrity and homes for 20,000+ families, our legacy stands for trust, transparency, and timeless quality, making us one of the best builders in Thane.'],
   ['Design with Purpose', 'Every space is crafted through design thinking to enhance comfort, connection, and the way you live every day — the hallmark of our premium residential projects in Thane.'],
   ['Sustainability at the Core', 'From solar energy to water conservation, sustainability is built into every detail, creating homes that give back to the planet.'],
   ['Technology-Driven Innovation', 'Intelligent systems and smart community features ensure effortless, efficient, and future-ready living across all our residential projects in Thane.'],
