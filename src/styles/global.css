@@ -408,3 +408,5 @@ a.inline-link:hover { border-bottom-color: var(--gold); }
   .flip-back { padding: 1.6rem 1.3rem; }
 }
 .flip-back p { line-height: 1.55; }
+/* Suraj Parmar signature: transparent ink, trimmed evenly, never wider than the column */
+img.signature { display: block; width: min(380px, 100%); height: auto; margin: 0 auto 1.6rem; }
