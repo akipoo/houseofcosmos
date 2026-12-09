@@ -443,3 +443,5 @@ p, li { text-wrap: pretty; }
 .actionbar .wa { background: #15803d; }
 .hero .eyebrow { color: var(--gold-2); text-shadow: 0 1px 8px rgba(0,0,0,.45); }
 .hero .crumbs { text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+/* Channel Partners shows in the phone/tablet menu, not in the desktop header */
+@media (min-width: 961px) { nav.main .menu-only { display: none; } }
