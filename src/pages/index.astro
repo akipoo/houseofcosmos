@@ -82,11 +82,15 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', mon
 
 
   <section class="section cream deco rings">
-    <div class="container">
-      <div class="center"><h2>Why Choose House of Cosmos</h2></div>
-      <div class="grid g3 why-grid" style="margin-top:2.2rem">
-        {whyUs.slice(0, 3).map(([t, d], i) => <div class="card why"><img src={`/media/icon-${icons[i]}.webp`} alt="" width="44" height="44" /><h3>{t}</h3><p style="margin:0;color:var(--muted)">{d}</p></div>)}
+    <div class="container split why-split">
+      <div>
+        <h2>Why Choose House of Cosmos</h2>
+        <p class="lead">Three things every House of Cosmos home is built on, from the first drawing to the day you move in.</p>
+        <button class="btn btn-gold" data-enquire style="margin-top:.6rem">Book a site visit</button>
       </div>
+      <ul class="why-list">
+        {whyUs.slice(0, 3).map(([t, d], i) => <li><img src={`/media/icon-${icons[i]}.webp`} alt="" width="44" height="44" /><div><h3>{t}</h3><p>{d}</p></div></li>)}
+      </ul>
     </div>
   </section>
 

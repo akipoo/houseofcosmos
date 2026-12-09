@@ -445,3 +445,38 @@ p, li { text-wrap: pretty; }
 .hero .crumbs { text-shadow: 0 1px 8px rgba(0,0,0,.5); }
 /* Channel Partners shows in the phone/tablet menu, not in the desktop header */
 @media (min-width: 961px) { nav.main .menu-only { display: none; } }
+
+/* ---- Typeset pass (9 Dec): same fonts and colours, tuned ---- */
+h1 { letter-spacing: -0.01em; line-height: 1.08; }
+h2 { letter-spacing: -0.005em; line-height: 1.12; }
+h3, h4 { line-height: 1.2; }
+.lead { line-height: 1.6; }
+/* light text on forest: a little more air */
+.section.dark, .page-hero, .hero, footer.site, .bg-photo { letter-spacing: .005em; }
+.section.dark p, .page-hero p, .hero p, footer.site p { line-height: 1.72; }
+/* numbers: lining, even widths */
+.stats b, .table td, .meta, .post-meta, .count { font-variant-numeric: lining-nums tabular-nums; }
+.stats b { letter-spacing: -0.01em; }
+.stats span { letter-spacing: .04em; }
+/* labels slightly calmer */
+.eyebrow { letter-spacing: .18em; }
+footer.site h4 { letter-spacing: .16em; }
+/* browser surfaces in brand colours */
+::selection { background: rgba(245,134,34,.28); color: inherit; }
+input, textarea { caret-color: var(--gold-text); }
+.dark input, .dark textarea { caret-color: var(--gold); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+html { scrollbar-color: #b9c9c1 var(--paper); }
+a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
+
+/* ---- Layout pass: Why Choose as a split with a list, not a third row of cards ---- */
+.why-split { align-items: start; }
+.why-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.why-list li { display: grid; grid-template-columns: 44px 1fr; gap: 1.1rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.why-list li:last-child { border-bottom: 1px solid var(--line); }
+.why-list img { width: 44px; height: 44px; }
+.why-list h3 { margin: 0 0 .35rem; }
+.why-list p { margin: 0; color: var(--muted); }
+@media (max-width: 700px) { .why-list li { padding: 1.2rem 0; grid-template-columns: 36px 1fr; gap: .9rem; } .why-list img { width: 36px; height: 36px; } }
+/* rhythm: a heading sits closer to its own text than to the section above */
+.section h2 + .lead, .section h2 + p { margin-top: -.1em; }

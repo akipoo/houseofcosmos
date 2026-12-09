@@ -1,4 +1,9 @@
 ---
+import '@fontsource/marcellus/latin-400.css';
+import '@fontsource/afacad/latin-400.css';
+import '@fontsource/afacad/latin-500.css';
+import '@fontsource/afacad/latin-600.css';
+import '@fontsource/afacad/latin-700.css';
 import '../styles/global.css';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import { nav, premiumLinks, contact } from '../data/site.js';
@@ -35,12 +40,9 @@ const org = {
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#0c1222" />
+  <meta name="theme-color" content="#052218" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Afacad:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
   {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
 </head>

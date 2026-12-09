@@ -13,6 +13,8 @@
   "license": "ISC",
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",
+    "@fontsource/afacad": "^5.3.1",
+    "@fontsource/marcellus": "^5.3.1",
     "astro": "^5.18.2"
   },
   "type": "module"
