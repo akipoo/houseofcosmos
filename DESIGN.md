@@ -175,7 +175,10 @@ Logo left, six text links (Afacad 500), primary "Book a site visit" pill right. 
 Photo front with title and a one-line plain summary; tap or hover turns the card to a forest-night back with the full text over a faint orbit ring. Cards grow to fit their text.
 
 ### Legacy block (signature)
-Logo, then the signature image, then the founder story in lead text, centred, on ivory with orbit rings behind.
+Logo, then the signature image, then the founder story in lead text, centred, on ivory with orbit rings behind. Its one authored motion: when it scrolls into view the logo settles and the signature writes itself left to right (about 1.8s, clip-path); the story text is never hidden.
+
+### Motion
+One focal moment (the signature writing itself); everything else is quiet. Page-header half suns rise in once on load. Orbit rings turn very slowly (140–160s a turn) and only while on screen. Section content rises 18px and fades in over 0.8s, at most four staggered items. Cards stay still on hover; their photo zooms and shadow deepens. Forms show "Sending your request" with a small turning ring while submitting. Easing cubic-bezier(.16,1,.3,1). With reduced motion: no rotation, no writing effect, no rising; content simply appears.
 
 ## Do's and Don'ts
 
