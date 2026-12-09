@@ -480,3 +480,35 @@ a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 @media (max-width: 700px) { .why-list li { padding: 1.2rem 0; grid-template-columns: 36px 1fr; gap: .9rem; } .why-list img { width: 36px; height: 36px; } }
 /* rhythm: a heading sits closer to its own text than to the section above */
 .section h2 + .lead, .section h2 + p { margin-top: -.1em; }
+
+/* ---- Motion: "The Living Orbit" (9 Dec) ---- */
+/* Orbit rings turn only while on screen */
+.deco::before { animation-play-state: paused; }
+.deco.orbiting::before { animation-play-state: running; }
+/* Gentler, shorter generic reveal */
+html.js .rv { transform: translateY(18px); transition-duration: .8s; }
+html.js .rv.in { transform: none; }
+/* Focal moment: the legacy block */
+.legacy-ready .brand-mark { opacity: 0; transform: scale(.94); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform 1.4s cubic-bezier(.16,1,.3,1); }
+.legacy-ready img.signature { clip-path: inset(0 100% 0 0); transition: clip-path 1.8s cubic-bezier(.65,.05,.36,1) .45s; }
+.legacy-play .brand-mark { opacity: 1; transform: none; }
+.legacy-play img.signature { clip-path: inset(0 0 0 0); }
+/* Page headers: the half sun rises into place once */
+.page-hero .sun-half { animation: sunIn 1.4s cubic-bezier(.16,1,.3,1) both .15s; }
+@keyframes sunIn { from { opacity: 0; transform: translate(40px, -50%); } }
+/* Hover: card stays still, its photo and shadow respond */
+.pcard:hover { transform: none; }
+.pcard { transition: box-shadow .35s cubic-bezier(.16,1,.3,1), border-color .35s; }
+.pcard:hover { border-color: #dccfb9; }
+/* Sending state */
+.btn.is-sending { opacity: .85; cursor: progress; }
+.sun-spin { width: 1em; height: 1em; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; display: inline-block; animation: orbit .9s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .legacy-ready .brand-mark { opacity: 1; transform: none; transition: opacity .4s; }
+  .legacy-ready img.signature { clip-path: none; transition: none; }
+  .page-hero .sun-half { animation: none; }
+  .sun-spin { animation: none; border-right-color: currentColor; }
+  .deco::before { animation: none; }
+}
+.thanks .container { position: relative; z-index: 2; }
+@media (max-width: 700px) { .thanks .sun-half { opacity: .3; } }

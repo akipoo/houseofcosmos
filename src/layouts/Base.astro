@@ -124,13 +124,13 @@ const org = {
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
 
     // Scroll reveal: staggered fade-up like the original site
-    const targets = document.querySelectorAll('main .section .container > *:not(.grid):not(.split):not(.carousel), main .grid > *, main .split > *, main .carousel > *, main .stats > *, main .pills > li, .page-hero .container > *');
+    const targets = document.querySelectorAll('main .section:not(.legacy) .container > *:not(.grid):not(.split):not(.carousel), main .grid > *, main .split > *, main .carousel > *, main .stats > *, main .pills > li, .page-hero .container > *');
     targets.forEach((el) => {
       const parent = el.parentElement!;
       const i = Array.prototype.indexOf.call(parent.children, el);
       el.classList.add('rv');
       if (parent.classList.contains('split')) el.classList.add(i % 2 ? 'rv-r' : 'rv-l');
-      (el as HTMLElement).style.setProperty('--d', `${Math.min(i, 8) * 90}ms`);
+      (el as HTMLElement).style.setProperty('--d', `${Math.min(i, 4) * 80}ms`);
     });
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -138,6 +138,24 @@ const org = {
     targets.forEach((el) => io.observe(el));
 
     // Count-up numbers
+    // Legacy block: the still point. Logo settles, the signature writes itself, the story follows.
+    const legacy = document.querySelector('.legacy');
+    if (legacy) {
+      legacy.classList.add('legacy-ready');
+      const lio = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { legacy.classList.add('legacy-play'); lio.disconnect(); } }), { threshold: 0.35 });
+      lio.observe(legacy);
+    }
+    // Orbit rings turn only while their section is on screen.
+    const dio = new IntersectionObserver((en) => en.forEach((e) => e.target.classList.toggle('orbiting', e.isIntersecting)), { rootMargin: '120px 0px' });
+    document.querySelectorAll('.deco').forEach((d) => dio.observe(d));
+    // Forms: say plainly that the request is on its way.
+    document.querySelectorAll('form.enquiry').forEach((f) => f.addEventListener('submit', () => {
+      const b = f.querySelector('button[type=submit]') as HTMLButtonElement | null;
+      if (!b) return;
+      b.dataset.label = b.innerHTML; b.disabled = true; b.classList.add('is-sending');
+      b.innerHTML = '<span class="sun-spin" aria-hidden="true"></span>Sending your request';
+    }));
+    window.addEventListener('pageshow', () => document.querySelectorAll<HTMLButtonElement>('button.is-sending').forEach((b) => { b.disabled = false; b.classList.remove('is-sending'); if (b.dataset.label) b.innerHTML = b.dataset.label; }));
     const counters = document.querySelectorAll('[data-count]');
     const cio = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (!e.isIntersecting) return;
