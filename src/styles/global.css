@@ -57,7 +57,7 @@ p { margin: 0 0 1em; }
 .table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .table td { padding: .75rem .4rem; border-bottom: 1px solid var(--line); }
 .table td:last-child { text-align: right; color: var(--gold); font-weight: 600; white-space: nowrap; }
-.rera { font-size: .85rem; color: var(--muted); border-left: 3px solid var(--gold); padding: .6rem 1rem; background: rgba(245,134,34,.08); border-radius: 0 8px 8px 0; }
+.rera { font-size: .85rem; color: var(--muted); border: 1px solid rgba(245,134,34,.35); padding: .6rem 1rem; background: rgba(245,134,34,.08); border-radius: 10px; }
 .dark .rera { color: #b9c9c1; }
 
 /* Visual placeholder (until real photos are imported) */
@@ -221,7 +221,7 @@ footer.site .logo img { height: 54px; }
 .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: .95rem; display: block; overflow-x: auto; }
 .prose th, .prose td { border: 1px solid var(--line); padding: .6rem .75rem; text-align: left; vertical-align: top; }
 .prose th { background: var(--cream); }
-.prose blockquote { border-left: 3px solid var(--gold); margin: 1.5rem 0; padding: .4rem 1.2rem; color: var(--muted); background: var(--cream); border-radius: 0 8px 8px 0; }
+.prose blockquote { border: 1px solid var(--line); margin: 1.5rem 0; padding: .4rem 1.2rem; color: var(--muted); background: var(--cream); border-radius: 0 8px 8px 0; }
 .prose ul, .prose ol { padding-left: 1.3rem; }
 .prose li { margin-bottom: .4rem; }
 .prose a { color: #c2620c; }
@@ -410,3 +410,36 @@ a.inline-link:hover { border-bottom-color: var(--gold); }
 .flip-back p { line-height: 1.55; }
 /* Suraj Parmar signature: transparent ink, trimmed evenly, never wider than the column */
 img.signature { display: block; width: min(380px, 100%); height: auto; margin: 0 auto 1.6rem; }
+
+/* ---- Critique fixes (9 Dec) ---- */
+/* F2: orange text readable on light backgrounds (4.9:1); bright orange stays for buttons and on dark green */
+:root { --gold-text: #b0560c; }
+.eyebrow, a.inline-link, nav.main a:hover, nav.main a[aria-current], .table td:last-child, .faq summary::after, .pcard .more { color: var(--gold-text); }
+a.inline-link { border-bottom-color: rgba(176,86,12,.4); }
+.dark .eyebrow, .hero .eyebrow, .page-hero .eyebrow, .bg-photo .eyebrow, .dark .table td:last-child, .dark a.inline-link { color: var(--gold); }
+/* F8: form subtitle readable on the dark enquiry panel */
+.form-sub { color: var(--muted); margin: 0; font-size: var(--t-small); }
+.dark .form-box .form-sub, .dark form.enquiry .form-sub { color: #b9c9c1; }
+/* F12: even line breaks, no one-word last lines */
+h1, h2, h3, .lead { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+/* F13: no side bars; full soft border instead */
+.rera { border-left: 0; border: 1px solid rgba(245,134,34,.35); border-radius: 10px; }
+.prose blockquote { border-left: 0; border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.3rem; font-family: var(--serif); font-size: 1.15rem; color: var(--ink); }
+/* F5: one plain line on each principle card */
+.flip-front .front-text { position: absolute; left: 1.4rem; right: 1.4rem; bottom: 1.2rem; z-index: 1; }
+.flip-front .front-text h3 { position: static; margin: 0 0 .25rem; }
+.flip-front .front-text p { margin: 0; color: #e2ebe6; font-size: var(--t-small); line-height: 1.4; }
+.flip-front .hint { top: 1rem; bottom: auto; right: 1rem; background: rgba(5,34,24,.55); padding: .3rem .6rem; border-radius: 999px; }
+/* F3/F7: three reasons, no centre logo */
+.why-grid .card.why img { width: 44px; height: 44px; margin-bottom: .9rem; }
+.why-grid .card.why h3 { margin-bottom: .4rem; }
+/* F11: social icons */
+.social a { color: #d3ded8; }
+.social a:hover { color: var(--gold); border-color: var(--gold); }
+.social svg { display: block; }
+/* detector follow-ups */
+.dark form.enquiry ::placeholder, .dark .form-box ::placeholder { color: #9fb1a8; opacity: 1; }
+.actionbar .wa { background: #15803d; }
+.hero .eyebrow { color: var(--gold-2); text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+.hero .crumbs { text-shadow: 0 1px 8px rgba(0,0,0,.5); }

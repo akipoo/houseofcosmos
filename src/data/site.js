@@ -69,24 +69,24 @@ export const awards = [
 
 export const stats = [
   { n: '49.4', count: '49.4', label: 'Lakh Sq.ft – Delivered' },
-  { n: '2', count: '2', label: 'Lakh Sq.ft – Ongoing' },
+  { n: 'Platinum', label: 'IGBC rating – Trividh' },
   { n: '20,000+', count: '20000', suffix: '+', label: 'Families served' },
   { n: '24+', count: '24', suffix: '+', label: 'Years of Legacy' },
 ];
 
 export const pillars = [
-  ['Planetary Systems', 'A community that moves in harmony, much like planets aligned in a perfect orbit, each supporting the other. At HOC, shared well-being forms the centre of gravity. From community gardens to shared mobility, EV charging, and sustainable initiatives, every feature encourages connection, collaboration, and conscious living.'],
-  ['Natural Cycles', 'In the cosmos, nothing goes to waste; every element completes its cycle. Inspired by this eternal rhythm, our developments follow the same principle, where every drop, every resource, and every action has purpose. Greywater recycling, rainwater harvesting, and organic waste composting create a circular ecosystem that gives back more than it takes.'],
-  ['Solar Energy', 'The sun — the cosmic life force that powers every living system. At House of Cosmos, we harness this clean, infinite energy through solar panels, solar-powered common areas, and water heating systems. It’s the same energy that fuels galaxies, now illuminating your home responsibly.'],
-  ['Blue Planet Connection', 'Water is Earth’s rarest cosmic gift, the element that sustains all life. Through rainwater harvesting and low-flow fixtures, we ensure that this invaluable resource is cherished, not consumed. Because protecting water is not just design responsibility, it’s a tribute to the planet we call home.'],
-  ['Art Deco Architecture', 'The cosmos is built on geometry, symmetry, rhythm, and proportion that govern every star, planet, and orbit. Drawing from these universal laws, our Art Deco-inspired architecture celebrates timeless balance and form. From refined proportions to enduring facades, we create spaces that feel both elegant and eternal.'],
-  ['Stellar Materials', 'Just as stars are born from the same elements that shape our world, every material at House of Cosmos is chosen with care and purpose. From FSC-certified timber doors to low-VOC paints, we build with intention, creating structures that honor both design and the environment.'],
+  ['Planetary Systems', 'A community that moves in harmony, much like planets aligned in a perfect orbit, each supporting the other. At HOC, shared well-being forms the centre of gravity. From community gardens to shared mobility, EV charging, and sustainable initiatives, every feature encourages connection, collaboration, and conscious living.', 'Shared gardens, mobility and EV charging'],
+  ['Natural Cycles', 'In the cosmos, nothing goes to waste; every element completes its cycle. Inspired by this eternal rhythm, our developments follow the same principle, where every drop, every resource, and every action has purpose. Greywater recycling, rainwater harvesting, and organic waste composting create a circular ecosystem that gives back more than it takes.', 'Greywater recycling, rainwater harvesting, composting'],
+  ['Solar Energy', 'The sun — the cosmic life force that powers every living system. At House of Cosmos, we harness this clean, infinite energy through solar panels, solar-powered common areas, and water heating systems. It’s the same energy that fuels galaxies, now illuminating your home responsibly.', 'Solar panels for common areas and water heating'],
+  ['Blue Planet Connection', 'Water is Earth’s rarest cosmic gift, the element that sustains all life. Through rainwater harvesting and low-flow fixtures, we ensure that this invaluable resource is cherished, not consumed. Because protecting water is not just design responsibility, it’s a tribute to the planet we call home.', 'Rainwater harvesting and low-flow fixtures'],
+  ['Art Deco Architecture', 'The cosmos is built on geometry, symmetry, rhythm, and proportion that govern every star, planet, and orbit. Drawing from these universal laws, our Art Deco-inspired architecture celebrates timeless balance and form. From refined proportions to enduring facades, we create spaces that feel both elegant and eternal.', 'Timeless proportions and enduring facades'],
+  ['Stellar Materials', 'Just as stars are born from the same elements that shape our world, every material at House of Cosmos is chosen with care and purpose. From FSC-certified timber doors to low-VOC paints, we build with intention, creating structures that honor both design and the environment.', 'FSC-certified timber, low-VOC paints'],
 ];
 
 export const whyUs = [
   ['Legacy You Can Trust', 'Over two decades of integrity and homes for 20,000+ families, our legacy stands for trust, transparency, and timeless quality, making us one of the best builders in Thane.'],
-  ['Design with Purpose', 'Every space is crafted through design thinking to enhance comfort, connection, and the way you live every day — the hallmark of our premium residential projects in Thane.'],
   ['Sustainability at the Core', 'From solar energy to water conservation, sustainability is built into every detail, creating homes that give back to the planet.'],
+  ['Design with Purpose', 'Every space is crafted through design thinking to enhance comfort, connection, and the way you live every day — the hallmark of our premium residential projects in Thane.'],
   ['Technology-Driven Innovation', 'Intelligent systems and smart community features ensure effortless, efficient, and future-ready living across all our residential projects in Thane.'],
   ['Global Vision, Local Understanding', 'Led by a new generation with global design sensibilities, we blend world-class innovation with local insight, setting new benchmarks for green building developers in Thane.'],
   ['Homes that Nurture Communities', 'We build more than homes, we create communities that inspire connection, wellness, and a true sense of belonging.'],

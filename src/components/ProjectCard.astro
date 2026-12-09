@@ -13,6 +13,6 @@ const Tag = p.href ? 'a' : 'div';
   <div class="body">
     <h3>{p.name}</h3>
     <p>{p.spec}</p>
-    {p.href && <p style="color:var(--gold);font-weight:600;margin-top:.5rem">View project →</p>}
+    {p.href && <p class="more" style="font-weight:600;margin-top:.5rem">View project →</p>}
   </div>
 </Tag>

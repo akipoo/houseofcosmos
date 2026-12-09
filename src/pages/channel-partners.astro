@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { trividhRera } from '../data/site.js';
+import M from '../data/media.json';
+---
+<Base title="Channel Partners – House of Cosmos Thane" description="Become a House of Cosmos channel partner. Sell Trividh, an IGBC Platinum-certified residential tower in Naupada, Thane West, with a trusted green building developer.">
+  <PageHero title="Become Our Exclusive Channel Partner" crumb="Channel Partners" eyebrow="For brokers and agents" intro="Partner with House of Cosmos Thane, one of the most trusted green building developers in Thane, and be part of our growing network." />
+  <section class="section bg-photo quote-bg">
+    <img src={M.channelBg} alt="" />
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Apply in a minute</span>
+        <h2>What you can offer your buyers</h2>
+        <ul class="ticks" style="color:#e2ebe6">
+          <li>Trividh: 2 BHK, 3 BHK and custom Jodi homes in Naupada, Thane West</li>
+          <li>IGBC Platinum certification and MahaRERA registration ({trividhRera})</li>
+          <li>A developer with a 24+ year legacy and homes for 20,000+ families</li>
+        </ul>
+      </div>
+      <div class="form-box" style="color:var(--text)">
+        <form class="enquiry" name="channel-partner" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="channel-partner" />
+          <p class="hp"><label>Leave empty <input name="bot-field" /></label></p>
+          <label>Name<input name="name" required /></label>
+          <div class="row">
+            <label>Mobile<input name="phone" type="tel" inputmode="tel" required autocomplete="tel" pattern={String.raw`[0-9+\s\-]{8,20}`} title="10-digit mobile number. Spaces are fine." placeholder="98200 00000" /></label>
+            <label>Email<input name="email" type="email" /></label>
+          </div>
+          <div class="row">
+            <label>Firm name<input name="firm" /></label>
+            <label>MahaRERA agent no.<input name="rera_agent_no" /></label>
+          </div>
+          <button class="btn btn-gold" type="submit">Apply to partner →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</Base>

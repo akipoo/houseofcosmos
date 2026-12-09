@@ -72,7 +72,7 @@ const why = [
           </label>
           <label>Full name<input name="name" required /></label>
           <div class="row">
-            <label>Mobile<input name="phone" type="tel" required /></label>
+            <label>Mobile<input name="phone" type="tel" inputmode="tel" required autocomplete="tel" pattern={String.raw`[0-9+\s\-]{8,20}`} title="10-digit mobile number. Spaces are fine." placeholder="98200 00000" /></label>
             <label>Email<input name="email" type="email" required /></label>
           </div>
           <label>Resume (PDF or Word, max 5 MB)<input name="resume" type="file" accept=".pdf,.doc,.docx" /></label>

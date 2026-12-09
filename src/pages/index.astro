@@ -5,7 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { projects, awards, blogs, stats, pillars, whyUs } from '../data/site.js';
 import M from '../data/media.json';
 const homeProjects = [projects[0], ...projects.filter((p) => p.home)];
-const icons = ['trophy-2', 'property', 'sustainable-building-1', 'domotics-1', 'green-city', 'trophy-2'];
+const icons = ['trophy-2', 'sustainable-building-1', 'property'];
 const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 ---
 <Base title="House of Cosmos Thane – Best Builders & Real Estate Developers in Thane" description="Discover House of Cosmos, one of the best builders in Thane offering premium residential projects, sustainable homes, and new project launches in prime locations.">
@@ -15,12 +15,12 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', mon
       <source src="/media/hero.mp4" type="video/mp4" />
     </video>
     <div class="container">
-      <span class="eyebrow">House of Cosmos · Thane</span>
+      <span class="eyebrow">Now selling · Trividh, Naupada</span>
       <h1><span class="ln"><span>Designed for Tomorrow.</span></span><span class="ln"><span style="--d:140ms">Rooted in Legacy.</span></span></h1>
       <p>Sustainable, design-led homes in the heart of Thane — carrying forward the legacy of Suraj Parmar.</p>
       <div class="btn-row">
-        <a class="btn btn-gold" href="/trividh/">Explore Trividh</a>
-        <button class="btn btn-line" data-enquire style="color:#fff">Book a Site Visit</button>
+        <button class="btn btn-gold" data-enquire>Book a site visit</button>
+        <a class="btn btn-line" href="/trividh/" style="color:#fff">Explore Trividh</a>
       </div>
     </div>
   </section>
@@ -34,11 +34,21 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', mon
     </div>
   </section>
 
+  <section class="section deco sunmark">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:2.2rem">
+        <div><h2 style="margin:0">Our Architectural Masterpieces</h2></div>
+        <div class="car-nav"><button aria-label="Previous projects" data-car="-1">←</button><button aria-label="Next projects" data-car="1">→</button><a class="btn btn-line" href="/projects/" style="color:var(--ink)">View all projects →</a></div>
+      </div>
+      <div class="carousel" id="projCar">{homeProjects.map((p) => <ProjectCard p={p} />)}</div>
+    </div>
+  </section>
+
   <section class="section cream deco sunmark">
     <div class="container split">
       <div class="photo" style="aspect-ratio:4/5"><img src={M.whoWeAre} alt="House of Cosmos sales experience centre" loading="lazy" width="1200" height="1500" /></div>
       <div>
-        <span class="eyebrow">Crafting</span>
+        
         <h2>Who We Are</h2>
         <p>House of Cosmos stands for innovation, design, and sustainable living. Born from the trusted legacy of Suraj Parmar, the founder of Cosmos Group, we redefine residential projects in Thane for a generation that values both purpose and progress. Each project embodies our core belief — to craft spaces that inspire living, nurture community, and endure with time. Rooted in design thinking, powered by technology, and driven by responsibility, we blend luxury with meaning and comfort with consciousness.</p>
         <p>With innovation as our foundation and legacy as our strength, House of Cosmos, among the best builders in Thane, is shaping tomorrow’s skyline — <strong>Designed for Tomorrow. Rooted in Legacy.</strong></p>
@@ -49,12 +59,12 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', mon
 
   <section class="section deco rings">
     <div class="container">
-      <div class="center"><span class="eyebrow">Crafting</span><h2>Harnessing the Cosmos into Our Buildings</h2><p class="lead">At House of Cosmos, we draw inspiration from the universe itself, a system where balance, renewal, and purpose coexist seamlessly. Just like the cosmos, our communities are designed to live in harmony, with nature, with technology, and with one another.</p></div>
+      <div class="center"><h2>Harnessing the Cosmos into Our Buildings</h2><p class="lead">At House of Cosmos, we draw inspiration from the universe itself, a system where balance, renewal, and purpose coexist seamlessly. Just like the cosmos, our communities are designed to live in harmony, with nature, with technology, and with one another.</p></div>
       <div class="grid g3 swipe" style="margin-top:2.5rem">
-        {pillars.map(([t, d], i) => (
+        {pillars.map(([t, d, line], i) => (
           <div class="flip" tabindex="0">
             <div class="flip-inner">
-              <div class="flip-face flip-front"><img src={M.pillars[i]} alt={t} loading="lazy" width="900" height="600" /><h3>{t}</h3><span class="hint"><span class="hint-d">Discover</span><span class="hint-m">Tap to read</span> ↻</span></div>
+              <div class="flip-face flip-front"><img src={M.pillars[i]} alt={t} loading="lazy" width="900" height="600" /><div class="front-text"><h3>{t}</h3><p>{line}</p></div><span class="hint"><span class="hint-d">Discover</span><span class="hint-m">Tap to read</span> ↻</span></div>
               <div class="flip-face flip-back"><h3>{t}</h3><p>{d}</p></div>
             </div>
           </div>
@@ -70,67 +80,30 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', mon
     </div>
   </section>
 
-  <section class="section deco sunmark">
-    <div class="container">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:2.2rem">
-        <div><span class="eyebrow">Projects</span><h2 style="margin:0">Our Architectural Masterpieces</h2></div>
-        <div class="car-nav"><button aria-label="Previous projects" data-car="-1">←</button><button aria-label="Next projects" data-car="1">→</button><a class="btn btn-line" href="/projects/" style="color:var(--ink)">View all projects →</a></div>
-      </div>
-      <div class="carousel" id="projCar">{homeProjects.map((p) => <ProjectCard p={p} />)}</div>
-    </div>
-  </section>
 
   <section class="section cream deco rings">
     <div class="container">
-      <div class="center"><span class="eyebrow">Crafting</span><h2>Why Choose House of Cosmos</h2></div>
-      <div class="why-wrap">
-        <div class="col">{whyUs.slice(0, 3).map(([t, d], i) => <div class="card"><img src={`/media/icon-${icons[i]}.webp`} alt="" width="44" height="44" /><div><h3>{t}</h3><p style="margin:0;color:var(--muted)">{d}</p></div></div>)}</div>
-        <div class="logo-col"><img src={M.logo} alt="House of Cosmos" width="240" height="62" /></div>
-        <div class="col">{whyUs.slice(3).map(([t, d], i) => <div class="card"><img src={`/media/icon-${icons[i + 3]}.webp`} alt="" width="44" height="44" /><div><h3>{t}</h3><p style="margin:0;color:var(--muted)">{d}</p></div></div>)}</div>
+      <div class="center"><h2>Why Choose House of Cosmos</h2></div>
+      <div class="grid g3 why-grid" style="margin-top:2.2rem">
+        {whyUs.slice(0, 3).map(([t, d], i) => <div class="card why"><img src={`/media/icon-${icons[i]}.webp`} alt="" width="44" height="44" /><h3>{t}</h3><p style="margin:0;color:var(--muted)">{d}</p></div>)}
       </div>
     </div>
   </section>
 
   <section class="section deco rings-l">
     <div class="container">
-      <div class="center"><span class="eyebrow">Crafting</span><h2>Awards & Recognition</h2><p class="lead">Awards that honour our pursuit of timeless quality.</p></div>
+      <div class="center"><h2>Awards & Recognition</h2><p class="lead">Awards that honour our pursuit of timeless quality.</p></div>
       <div class="grid g3 swipe" style="margin-top:2rem">
         {awards.map((a, i) => <div class="card award"><img src={M.awards[i]} alt={a.title} loading="lazy" width="300" height="450" /><h3>{a.title}</h3><p class="meta" style="margin:0">{a.label}</p></div>)}
       </div>
     </div>
   </section>
 
-  <section class="section bg-photo quote-bg">
-    <img src={M.channelBg} alt="" loading="lazy" />
-    <div class="container split">
-      <div>
-        <span class="eyebrow">Channel Partners</span>
-        <h2>Become Our Exclusive Channel Partners Today!</h2>
-        <p class="lead">Partner with House of Cosmos Thane, one of the most trusted green building developers in Thane, and be part of our growing network.</p>
-      </div>
-      <div class="form-box" style="color:var(--text)">
-        <form class="enquiry" name="channel-partner" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="channel-partner" />
-          <p class="hp"><label>Leave empty <input name="bot-field" /></label></p>
-          <label>Name<input name="name" required /></label>
-          <div class="row">
-            <label>Mobile<input name="phone" type="tel" required /></label>
-            <label>Email<input name="email" type="email" /></label>
-          </div>
-          <div class="row">
-            <label>Firm name<input name="firm" /></label>
-            <label>MahaRERA agent no.<input name="rera_agent_no" /></label>
-          </div>
-          <button class="btn btn-gold" type="submit">Apply to partner →</button>
-        </form>
-      </div>
-    </div>
-  </section>
 
   <section class="section deco rings r-dark">
     <div class="container">
       <div class="split" style="align-items:end;margin-bottom:2.2rem">
-        <div><span class="eyebrow">Insights</span><h2>From our blog</h2></div>
+        <div><h2>From our blog</h2></div>
         <div style="text-align:right"><a class="btn btn-line" href="/blogs/" style="color:var(--ink)">All articles →</a></div>
       </div>
       <div class="grid g3">
