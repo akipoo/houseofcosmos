@@ -5,15 +5,27 @@ import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import Gallery from '../components/Gallery.astro';
 import Lightbox from '../components/Lightbox.astro';
-import { trividhRera } from '../data/site.js';
+import { trividhRera, trividhAmenities, contact } from '../data/site.js';
 import M from '../data/media.json';
 const planNames = ['Overall Plan', 'Zone 01', 'Zone 02', 'Zone 03', 'Zone 04', 'Zone 05'];
 const schema = {
-  '@context': 'https://schema.org', '@type': 'ApartmentComplex', name: 'Trividh by House of Cosmos',
-  description: 'IGBC Platinum-certified residential tower with 2 BHK, 3 BHK and custom Jodi homes in Naupada, Thane West.',
+  '@context': 'https://schema.org', '@type': 'ApartmentComplex', '@id': 'https://houseofcosmos.co/trividh/#project',
+  name: 'Trividh by House of Cosmos', alternateName: 'Trividh',
+  description: 'IGBC Platinum residential tower in Naupada, Thane West with 2 BHK, 3 BHK and custom Jodi homes: 3 podiums and 29 residential floors, a 10,000+ sq. ft. amenity podium, grey water recycling, rainwater harvesting and solar power for common areas. MahaRERA P51700077697. Prices from ₹2.10 Cr (indicative; taxes and charges extra).',
   address: { '@type': 'PostalAddress', addressLocality: 'Naupada, Thane West', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+  containedInPlace: { '@type': 'City', name: 'Thane' },
   image: new URL(M.trividhCard, 'https://houseofcosmos.co').href,
   url: 'https://houseofcosmos.co/trividh/',
+  hasMap: 'https://maps.app.goo.gl/Y5odR9hUG91tw1pNA',
+  amenityFeature: trividhAmenities.map((a) => ({ '@type': 'LocationFeatureSpecification', name: a, value: true })),
+  additionalProperty: [
+    { '@type': 'PropertyValue', name: 'MahaRERA registration', value: trividhRera },
+    { '@type': 'PropertyValue', name: 'Green certification', value: 'IGBC Platinum' },
+    { '@type': 'PropertyValue', name: 'Structure', value: '3 podiums + 29 residential floors' },
+    { '@type': 'PropertyValue', name: 'Configurations', value: '2 BHK, 3 BHK, custom Jodi flats' },
+    { '@type': 'PropertyValue', name: 'Status', value: 'Under construction' },
+  ],
+  offers: { '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: 21000000, availability: 'https://schema.org/InStock', url: 'https://houseofcosmos.co/trividh/', seller: { '@id': 'https://houseofcosmos.co/#org' } },
 };
 ---
 <Base title="Trividh by House of Cosmos – Premium Residential Project in Thane" description="Explore Trividh by House of Cosmos, a premium IGBC Platinum-certified residential project in Naupada, Thane offering 2 & 3 BHK homes, modern amenities and excellent connectivity." ogImage={M.trividhCard} schema={schema}>
@@ -68,11 +80,17 @@ const schema = {
   <TrividhBlocks show={['green']} />
 
   <Faq items={[
-    ['Where is Trividh located?', 'Trividh is located in Naupada, Thane West, one of the most well-connected areas in Thane.'],
-    ['Does Trividh offer 2 BHK and 3 BHK flats?', 'Yes, Trividh offers both 2 BHK and 3 BHK flats with flexible layout options, including custom Jodi flats.'],
+    ['Where is Trividh located?', 'Trividh is in Naupada, Thane West, about 7 minutes from Thane Railway Station (1.5 km) and the Eastern Express Highway, with the proposed Nitin Company Metro Station about 1.5 km away.'],
+    ['Who is the developer of Trividh?', 'Trividh is developed by House of Cosmos with GreenView Realtors. House of Cosmos carries forward the Cosmos legacy founded in Thane in 2000 by Late Suraj Ramesh Parmar, with homes for 20,000+ families over 24+ years.'],
+    ['What is the starting price of flats at Trividh?', 'Prices start from ₹2.10 Cr. Prices are indicative and subject to change; taxes and charges are extra. Ask for the current price sheet and carpet areas for each layout.'],
+    ['Does Trividh offer 2 BHK and 3 BHK flats?', 'Yes. Trividh offers 2 BHK and 3 BHK flats, and custom Jodi flats for families who want a larger home made from adjoining units.'],
+    ['How tall is Trividh?', 'Trividh has 3 podiums and 29 residential floors, with podium car parking and high-speed elevators.'],
     ['Is Trividh RERA registered?', `Yes. Trividh is registered under MahaRERA No. ${trividhRera}, available on the MahaRERA website under registered projects.`],
-    ['Does Trividh have eco-friendly features?', 'Yes, Trividh is an IGBC Platinum-Certified Project that includes solar energy, rainwater harvesting, and efficient water recycling systems.'],
-    ['What are the nearby transport options?', 'The project is close to Thane Railway Station, Eastern Express Highway, and the proposed Nitin Company Metro Station.'],
+    ['Is Trividh ready to move in?', 'No. Trividh is under construction. For the possession timeline, check the MahaRERA registration or ask our team for the latest construction update.'],
+    ['Does Trividh have eco-friendly features?', 'Yes. Trividh is IGBC Platinum certified, with grey water recycling, rainwater harvesting, solar power for common areas, low-VOC paints and design for natural light and cross-ventilation.'],
+    ['What amenities does Trividh have?', 'A 10,000+ sq. ft. amenity podium with a wellness centre, gymnasium, banquet hall with outdoor dining, pickleball court, multi-sport turf, open-to-sky kids’ play area and work-from-home booths, plus EV charging, smart locks, CCTV with 24/7 security, fire safety systems and power backup.'],
+    ['What is near Trividh?', 'Horizon Hospital (750 m), Thane Railway Station (1.5 km), Korum Mall (2.2 km), Lake Shore Mall (2.7 km), Smt. Sulochanadevi Singhania School (2.9 km) and Jupiter Hospital (3.4 km).'],
+    ['How do I book a site visit?', `Call or WhatsApp ${contact.phone}, or use the Book a site visit form on this page. The sales office is open Monday to Sunday, 9 AM to 8 PM.`],
   ]} />
   <CtaBand />
   <Lightbox />

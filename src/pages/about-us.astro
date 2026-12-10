@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { stats } from '../data/site.js';
+import { stats, contact, trividhRera } from '../data/site.js';
 import M from '../data/media.json';
 ---
 <Base title="About House of Cosmos - Trusted Builders & Developers in Thane" description="Learn about House of Cosmos, a leading real estate developer in Thane known for premium residential projects, quality construction, and sustainable development.">
@@ -55,6 +55,23 @@ import M from '../data/media.json';
         <div class="director"><img src={M.directors[0]} alt="Abhishek Parmar, Director" loading="lazy" width="800" height="880" /><div><h3 style="color:#fff;margin:0">Abhishek Parmar</h3><p class="eyebrow" style="margin:.2rem 0 .8rem">Director</p><p style="margin:0;color:#c3d1ca">Since 2015, Abhishek Parmar has been at the forefront of a new generation of developers, bringing fresh ideas and forward-thinking approaches to the renowned legacy of the House of Cosmos. His 100% streak in project completion has made him an expert in tackling diverse challenges in the realm of development.</p></div></div>
         <div class="director"><img src={M.directors[1]} alt="Akshit Parmar, Projects Director" loading="lazy" width="800" height="880" /><div><h3 style="color:#fff;margin:0">Akshit Parmar</h3><p class="eyebrow" style="margin:.2rem 0 .8rem">Projects Director</p><p style="margin:0;color:#c3d1ca">Akshit Parmar leads new projects at the House of Cosmos with the insights of an architect, precision of a manager and the vision of an artist. A Master’s graduate in Design and Construction from the Netherlands, he also works with Big Picture, an innovation-driven development firm based in The Hague.</p></div></div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="facts">
+    <div class="container" style="max-width:860px">
+      <div class="center"><span class="eyebrow">Facts</span><h2>House of Cosmos at a glance</h2></div>
+      <table class="table facts">
+        <tr><td>Legacy</td><td>Cosmos, founded in Thane in 2000 by Late Suraj Ramesh Parmar</td></tr>
+        <tr><td>Track record</td><td>24+ years, homes for 20,000+ families, 49.4 lakh sq. ft. delivered</td></tr>
+        <tr><td>Leadership</td><td>Abhishek Parmar, Director; Ar. Akshit Suraj Parmar, Projects Director</td></tr>
+        <tr><td>Current project</td><td><a href="/trividh/">Trividh</a>, Naupada, Thane West</td></tr>
+        <tr><td>Trividh MahaRERA No.</td><td>{trividhRera}</td></tr>
+        <tr><td>Trividh green rating</td><td>IGBC Platinum</td></tr>
+        <tr><td>Recognition</td><td>Times Realty Icons 2025 and 2020 (Outstanding Sales); The Best of Bharat Award 2022</td></tr>
+        <tr><td>Office</td><td>Arihant Building, 201, Agyari Lane, Tembhi Naka, Thane West 400601</td></tr>
+        <tr><td>Contact</td><td><a href={contact.phoneHref}>{contact.phone}</a> · <a href={`mailto:${contact.email}`}>{contact.email}</a></td></tr>
+      </table>
     </div>
   </section>
 

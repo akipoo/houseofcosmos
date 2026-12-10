@@ -11,16 +11,36 @@ import M from '../data/media.json';
 const { title, description, ogImage = '/media/hero-poster.jpg', schema, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname;
+const SITE = 'https://houseofcosmos.co';
 const org = {
   '@context': 'https://schema.org',
-  '@type': 'RealEstateAgent',
-  name: 'House of Cosmos',
-  url: 'https://houseofcosmos.co/',
-  telephone: '+91-9920279296',
-  email: contact.email,
-  address: { '@type': 'PostalAddress', streetAddress: 'Arihant Building, 201, Agyari Lane, Tembhi Naka, Thane West', addressLocality: 'Thane', addressRegion: 'Maharashtra', postalCode: '400601', addressCountry: 'IN' },
-  openingHours: 'Mo-Su 09:00-20:00',
-  sameAs: Object.values(contact.social),
+  '@graph': [
+    {
+      '@type': ['Organization', 'RealEstateAgent'],
+      '@id': `${SITE}/#org`,
+      name: 'House of Cosmos',
+      alternateName: ['HOC', 'Cosmos Group Thane'],
+      url: `${SITE}/`,
+      logo: `${SITE}/icon-512.png`,
+      image: `${SITE}/media/hero-poster.jpg`,
+      description: 'House of Cosmos is a Thane real estate developer carrying forward the Cosmos legacy founded in 2000 by Late Suraj Ramesh Parmar: 24+ years, homes for 20,000+ families and 49.4 lakh sq. ft. delivered. Its current project is Trividh, an IGBC Platinum residential tower in Naupada, Thane West (MahaRERA P51700077697).',
+      foundingDate: '2000',
+      founder: { '@id': `${SITE}/#suraj-parmar` },
+      employee: [{ '@id': `${SITE}/#abhishek-parmar` }, { '@id': `${SITE}/#akshit-parmar` }],
+      telephone: '+91-9920279296',
+      email: contact.email,
+      address: { '@type': 'PostalAddress', streetAddress: 'Arihant Building, 201, Agyari Lane, Tembhi Naka, Thane West', addressLocality: 'Thane', addressRegion: 'Maharashtra', postalCode: '400601', addressCountry: 'IN' },
+      areaServed: { '@type': 'City', name: 'Thane' },
+      openingHours: 'Mo-Su 09:00-20:00',
+      award: ['Times Realty Icons 2025 – Outstanding Sales', 'The Best of Bharat Award 2022', 'Times Realty Icons Awards 2020 – Outstanding Sales'],
+      knowsAbout: ['Residential real estate in Thane', 'Green buildings', 'IGBC certified homes', 'Naupada, Thane West'],
+      sameAs: Object.values(contact.social),
+    },
+    { '@type': 'Person', '@id': `${SITE}/#suraj-parmar`, name: 'Suraj Ramesh Parmar', description: 'Founder of the Cosmos legacy in Thane (2000).', url: `${SITE}/about-us/` },
+    { '@type': 'Person', '@id': `${SITE}/#abhishek-parmar`, name: 'Abhishek Parmar', jobTitle: 'Director', worksFor: { '@id': `${SITE}/#org` }, url: `${SITE}/about-us/` },
+    { '@type': 'Person', '@id': `${SITE}/#akshit-parmar`, name: 'Akshit Suraj Parmar', alternateName: 'Akshit Parmar', honorificPrefix: 'Ar.', jobTitle: ['Projects Director', 'Architect'], worksFor: { '@id': `${SITE}/#org` }, url: `${SITE}/about-us/`, sameAs: ['https://akshitparmar.com/'] },
+    { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'House of Cosmos', publisher: { '@id': `${SITE}/#org` }, inLanguage: 'en-IN' },
+  ],
 };
 ---
 <!doctype html>

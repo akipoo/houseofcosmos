@@ -573,3 +573,8 @@ nav.main a { font-size: .95rem; font-weight: 400; }
 /* logo keeps its proportions (the column flex layout was stretching it to the footer column width) */
 .logo { align-items: flex-start; }
 .logo img { flex: none; max-width: 100%; object-fit: contain; }
+
+/* About: facts table (long values wrap, links keep the value colour) */
+.table.facts td:first-child { color: var(--muted); width: 34%; vertical-align: top; }
+.table.facts td:last-child { white-space: normal; text-align: left; }
+.table.facts a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
