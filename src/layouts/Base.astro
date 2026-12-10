@@ -45,6 +45,17 @@ const org = {
   <link rel="sitemap" href="/sitemap-index.xml" />
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
   {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  <meta name="google-site-verification" content="c84VToe7JGi0axDninzl4d4PrU15qswFPhz4qNov9HE" />
+  <!-- Google Analytics 4 (same property as the WordPress site); counts only on houseofcosmos.co, not previews -->
+  <script is:inline>
+    if (/(^|\.)houseofcosmos\.co$/.test(location.hostname)) {
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MFWTV29B4K'; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); } window.gtag = gtag;
+      gtag('js', new Date()); gtag('config', 'G-MFWTV29B4K');
+      document.addEventListener('submit', function (e) { var f = e.target; if (f && f.getAttribute && f.getAttribute('data-netlify')) gtag('event', 'generate_lead', { form_name: f.getAttribute('name'), page_path: location.pathname }); }, true);
+      document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me"], a[href*="whatsapp"]'); if (a) gtag('event', a.href.indexOf('tel:') === 0 ? 'click_call' : 'click_whatsapp', { page_path: location.pathname }); }, true);
+    }
+  </script>
 </head>
 <body>
   <div class="topbar"><div class="container">
