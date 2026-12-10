@@ -551,3 +551,23 @@ nav.main a { font-size: .9375rem; font-weight: 400; }
 .eyebrow { font-size: .75rem; letter-spacing: 2px; font-weight: 600; }
 .prose { font-size: 1rem; }
 .prose h2 { font-size: 1.75rem; }
+
+/* ==== Sizes (10 Dec): Akshit left sizing to Claude; fonts stay exactly as WordPress uses them
+   (Marcellus for headings, numbers and buttons; Afacad regular for text and menu). Moderate, readable scale. */
+:root { --t-body: 1rem; --t-lead: 1.06rem; --t-h3: 1.12rem; --t-h4: 1.04rem; --t-small: .9rem; --t-meta: .78rem; }
+@media (max-width: 700px) { :root { --t-lead: 1.02rem; --t-h3: 1.08rem; } }
+body, p, li { line-height: 1.6; }
+.lead, .section.dark p, .page-hero p, .hero p, footer.site p { line-height: 1.6; }
+h1 { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.15; }
+.page-hero h1 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.15; }
+.hero h1 { font-size: clamp(2.1rem, 3.8vw, 2.9rem); line-height: 1.12; }
+h2, .section h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.2; margin-bottom: .6em; }
+h3, .pcard h3, .why-list h3, .flip-front h3, .flip-back h3, .pillar h3, .card h3 { font-size: var(--t-h3); line-height: 1.3; }
+a.pcard .body h3 { font-size: 1.15rem; }
+.stats b { font-size: clamp(1.9rem, 3vw, 2.3rem); }
+.stats span { font-size: 1rem; }
+.btn { font-family: var(--serif); font-weight: 400; font-size: .95rem; letter-spacing: .04em; }
+nav.main a { font-size: .95rem; font-weight: 400; }
+.prose { font-size: 1.04rem; }
+.prose h2 { font-size: clamp(1.45rem, 2.4vw, 1.8rem); }
+@media (max-width: 700px) { h1 { font-size: 2rem; } .page-hero h1 { font-size: 1.85rem; } .hero h1 { font-size: 2.1rem; } h2, .section h2 { font-size: 1.6rem; } }

@@ -127,9 +127,7 @@ A forest-and-sun palette: deep green grounds, warm paper for reading, one orange
 - **Body** (400, 16px, 1.65): all running text, 65–75 characters per line (original 15–16px).
 - **Label** (600, 0.8rem, 0.22em tracking, uppercase): dates, tags, small meta. Used only when the label carries information.
 
-**The WordPress Type Rule (exact, read from the live site 10 Dec).** Section titles Marcellus 22px (24px on phones) with an Afacad 16px subtitle; paragraphs Afacad 15–16px, line-height about 1.3–1.4; card titles Marcellus 15px; blog card titles Marcellus 17px; counters Marcellus 28px with Afacad 17px labels; buttons Marcellus 15px with 1px tracking; nav Afacad 15px regular; page titles Marcellus 32px. These values win over the hierarchy list below.
-
-**The Original Scale Rule.** Akshit asked (10 Dec) to keep the type as on the original website: modest Marcellus headings, no oversized display type, no coloured or all-caps display lines, no negative letter-spacing. Bigger, "bolder" type reads as AI-generated to him.
+**The WordPress Font Rule (Akshit, 10 Dec).** Fonts are used exactly as on the WordPress site: Marcellus for headings, numbers and buttons; Afacad regular for paragraphs, menu and form text. Sizes are Claude's call within a moderate scale: page titles about 40–44px, section titles about 26–34px, card titles about 18px, body 16px with 1.6 line spacing, buttons Marcellus about 15px. Never oversized display type, coloured or all-caps display lines, or bold sans-serif buttons; those read as AI-generated to Akshit.
 
 **The One Scale Rule.** Every page uses the shared size tokens (`--t-meta`, `--t-small`, `--t-body`, `--t-lead`, `--t-h3`, `--t-h4`); no one-off font sizes in pages.
 
