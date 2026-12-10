@@ -444,7 +444,6 @@ p, li { text-wrap: pretty; }
 .hero .eyebrow { color: var(--gold-2); text-shadow: 0 1px 8px rgba(0,0,0,.45); }
 .hero .crumbs { text-shadow: 0 1px 8px rgba(0,0,0,.5); }
 /* Channel Partners shows in the phone/tablet menu, not in the desktop header */
-@media (min-width: 961px) { nav.main .menu-only { display: none; } }
 
 /* ---- Typeset pass (9 Dec): same fonts and colours, tuned ---- */
 h1 { letter-spacing: -0.01em; line-height: 1.08; }
