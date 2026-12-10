@@ -570,3 +570,6 @@ nav.main a { font-size: .95rem; font-weight: 400; }
 .prose { font-size: 1.04rem; }
 .prose h2 { font-size: clamp(1.45rem, 2.4vw, 1.8rem); }
 @media (max-width: 700px) { h1 { font-size: 2rem; } .page-hero h1 { font-size: 1.85rem; } .hero h1 { font-size: 2.1rem; } h2, .section h2 { font-size: 1.6rem; } }
+/* logo keeps its proportions (the column flex layout was stretching it to the footer column width) */
+.logo { align-items: flex-start; }
+.logo img { flex: none; max-width: 100%; object-fit: contain; }
