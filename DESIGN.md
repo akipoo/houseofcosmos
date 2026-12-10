@@ -16,27 +16,27 @@ colors:
 typography:
   display:
     fontFamily: "Marcellus, Georgia, serif"
-    fontSize: "clamp(2.4rem, 5vw, 4.2rem)"
+    fontSize: "clamp(2.1rem, 4vw, 3rem)"
     fontWeight: 400
     lineHeight: 1.15
   headline:
     fontFamily: "Marcellus, Georgia, serif"
-    fontSize: "clamp(1.9rem, 3.4vw, 2.9rem)"
+    fontSize: "clamp(1.7rem, 3.2vw, 2.625rem)"
     fontWeight: 400
     lineHeight: 1.15
   title:
     fontFamily: "Marcellus, Georgia, serif"
-    fontSize: "1.4rem"
+    fontSize: "1.15rem"
     fontWeight: 400
     lineHeight: 1.15
   body:
     fontFamily: "Afacad, system-ui, sans-serif"
-    fontSize: "1.05rem"
+    fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.65
   lead:
     fontFamily: "Afacad, system-ui, sans-serif"
-    fontSize: "1.2rem"
+    fontSize: "1.08rem"
     fontWeight: 400
     lineHeight: 1.65
   label:
@@ -120,12 +120,14 @@ A forest-and-sun palette: deep green grounds, warm paper for reading, one orange
 **Character:** Marcellus brings carved, Art Deco-era capitals and calm authority to headlines; Afacad keeps body copy soft, modern and easy to read on a phone.
 
 ### Hierarchy
-- **Display** (400, clamp(2.4rem, 5vw, 4.2rem), 1.15): the hero headline only.
-- **Headline** (400, clamp(1.9rem, 3.4vw, 2.9rem), 1.15): one per section.
-- **Title** (400, 1.4rem; 1.25rem on phones): card and block titles.
-- **Lead** (400, 1.2rem; 1.1rem on phones, 1.65): the paragraph that opens a section, max about 720px wide.
-- **Body** (400, 1.05rem, 1.65): all running text, 65–75 characters per line.
+- **Display** (400, about 48px on desktop, 1.1): page headlines. Matches the original WordPress site (Marcellus h1 48px).
+- **Headline** (400, about 42px on desktop, 1.1): one per section (original site h2 42px).
+- **Title** (400, about 18px): card and block titles (original 15–17px).
+- **Lead** (400, about 17px, 1.6): the paragraph that opens a section, max about 720px wide.
+- **Body** (400, 16px, 1.65): all running text, 65–75 characters per line (original 15–16px).
 - **Label** (600, 0.8rem, 0.22em tracking, uppercase): dates, tags, small meta. Used only when the label carries information.
+
+**The Original Scale Rule.** Akshit asked (10 Dec) to keep the type as on the original website: modest Marcellus headings, no oversized display type, no coloured or all-caps display lines, no negative letter-spacing. Bigger, "bolder" type reads as AI-generated to him.
 
 **The One Scale Rule.** Every page uses the shared size tokens (`--t-meta`, `--t-small`, `--t-body`, `--t-lead`, `--t-h3`, `--t-h4`); no one-off font sizes in pages.
 

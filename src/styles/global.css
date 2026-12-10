@@ -512,3 +512,18 @@ html.js .rv.in { transform: none; }
 }
 .thanks .container { position: relative; z-index: 2; }
 @media (max-width: 700px) { .thanks .sun-half { opacity: .3; } }
+
+/* ---- Type matched to the original WordPress site (10 Dec, Akshit) ----
+   Old site: Marcellus h1 48px, h2 42px, line-height ~1; card and blog titles Marcellus 15–17px;
+   Afacad body 15–16px; counters Marcellus 28px with Afacad 17px labels. */
+:root { --t-body: 1rem; --t-lead: 1.08rem; --t-h3: 1.15rem; --t-h4: 1.05rem; --t-small: .9rem; }
+@media (max-width: 700px) { :root { --t-lead: 1.02rem; --t-h3: 1.1rem; --t-h4: 1rem; } }
+h1 { font-size: clamp(2.1rem, 4vw, 3rem); letter-spacing: normal; line-height: 1.1; }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.625rem); letter-spacing: normal; line-height: 1.1; }
+h3, h4 { line-height: 1.25; }
+.hero h1 { font-size: clamp(2.2rem, 4.2vw, 3.2rem); }
+.prose h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); }
+.stats b { font-size: clamp(1.9rem, 3vw, 2.4rem); letter-spacing: normal; }
+.stats span { font-size: 1.06rem; letter-spacing: normal; }
+.eyebrow { letter-spacing: .2em; }
+.section.dark, .page-hero, .hero, footer.site, .bg-photo { letter-spacing: normal; }
