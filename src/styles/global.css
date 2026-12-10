@@ -527,3 +527,27 @@ h3, h4 { line-height: 1.25; }
 .stats span { font-size: 1.06rem; letter-spacing: normal; }
 .eyebrow { letter-spacing: .2em; }
 .section.dark, .page-hero, .hero, footer.site, .bg-photo { letter-spacing: normal; }
+
+/* ==== Exact WordPress typography (10 Dec, read from the live houseofcosmos.co page) ====
+   Section titles: Marcellus 22px (24px on phones), subtitle Afacad 16px.
+   Paragraphs: Afacad 15–16px, line-height 1.3. Card titles: Marcellus 15px; blog titles Marcellus 17px.
+   Counters: Marcellus 28px orange, labels Afacad 17px. Buttons: Marcellus 15px, 1px tracking.
+   Nav: Afacad 15px regular. Page titles (title bar): Marcellus 32px. */
+:root { --t-body: .9375rem; --t-lead: 1rem; --t-h3: .9375rem; --t-h4: 1rem; --t-small: .875rem; --t-meta: .75rem; }
+@media (max-width: 700px) { :root { --t-lead: 1rem; --t-h3: .9375rem; --t-h4: 1rem; } }
+body { line-height: 1.4; }
+p, li { line-height: 1.4; }
+.lead, .section.dark p, .page-hero p, .hero p, footer.site p { line-height: 1.4; }
+h1 { font-size: 3rem; line-height: 1.1; }
+.page-hero h1, .hero h1 { font-size: 2rem; line-height: 1.2; }
+h2, .section h2 { font-size: 1.375rem; line-height: 1.3; margin-bottom: .7rem; }
+@media (max-width: 700px) { h2, .section h2 { font-size: 1.5rem; } h1 { font-size: 2rem; } .page-hero h1, .hero h1 { font-size: 1.75rem; } }
+h3, .pcard h3, .why-list h3, .flip-front h3, .flip-back h3, .pillar h3, .card h3 { font-size: var(--t-h3); line-height: 1.3; }
+.blog-card h3, a.pcard .body h3 { font-size: 1.0625rem; }
+.stats b { font-size: 1.75rem; }
+.stats span { font-size: 1.0625rem; }
+.btn { font-family: var(--serif); font-weight: 400; font-size: .9375rem; letter-spacing: 1px; }
+nav.main a { font-size: .9375rem; font-weight: 400; }
+.eyebrow { font-size: .75rem; letter-spacing: 2px; font-weight: 600; }
+.prose { font-size: 1rem; }
+.prose h2 { font-size: 1.75rem; }
