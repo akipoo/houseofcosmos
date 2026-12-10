@@ -512,3 +512,25 @@ html.js .rv.in { transform: none; }
 }
 .thanks .container { position: relative; z-index: 2; }
 @media (max-width: 700px) { .thanks .sun-half { opacity: .3; } }
+
+/* ---- Bolder (10 Dec): the two heroes at full strength, same vocabulary ---- */
+.hero-home h1 { font-size: clamp(2.7rem, 7vw, 6rem); line-height: 1.02; max-width: 1000px; }
+.hero h1 .sun-line { color: var(--gold-2); }
+.hero-home p { font-size: var(--t-lead); max-width: 560px; }
+.hero-trividh .project-name { font-size: clamp(3.6rem, 13vw, 6rem); line-height: 1; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .3em; }
+.hero-trividh p { max-width: 620px; }
+/* facts strip: proof in the first screen */
+.hero-facts { list-style: none; margin: 2.6rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid rgba(255,255,255,.22); display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.2rem 2rem; max-width: 980px; }
+.hero-facts b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.1; color: #fff; font-variant-numeric: lining-nums; }
+.hero-facts span { display: block; margin-top: .3rem; font-size: var(--t-small); color: #c3d1ca; letter-spacing: .02em; }
+.hero-facts li:first-child b { color: var(--gold-2); }
+@media (max-width: 700px) {
+  .hero-home, .hero-trividh { min-height: 100svh !important; }
+  .hero-home .container, .hero-trividh .container { padding: 6.5rem 0 5.5rem; }
+  .hero-facts { grid-template-columns: 1fr 1fr; margin-top: 1.8rem; padding-top: 1.1rem; gap: 1rem 1.2rem; }
+  .hero-home .hero-facts li:last-child { grid-column: 1 / -1; }
+  .hero-trividh p { font-size: var(--t-body); }
+}
+/* keep the larger headline readable over the film's moving sun */
+.hero-home::after { background: linear-gradient(90deg, rgba(5,34,24,.72) 0%, rgba(5,34,24,.35) 55%, rgba(5,34,24,.1) 100%), linear-gradient(180deg, rgba(5,34,24,.2), rgba(5,34,24,.85)); }
+.hero-home h1 { text-shadow: 0 2px 24px rgba(5,34,24,.45); }
